@@ -18,12 +18,11 @@ const User = require("./models/user.js");
 const listingsRouter = require("./routes/listing.js");
 const reviewsRouter = require("./routes/review.js");
 const userRouter = require("./routes/user.js");
-const progressRouter = require("./routes/user.js");
 
 const app = express();
 
-// MongoDB connection URL
-const dbUrl = "mongodb://127.0.0.1:27017/test";
+// MongoDB connection URL — cloud (Atlas) in production, local fallback in dev
+const dbUrl = process.env.ATLASDB_URL || "mongodb://127.0.0.1:27017/wanderlust";
 
 // Connect to MongoDB
 async function main() {
@@ -31,7 +30,7 @@ async function main() {
 }
 main()
   .then(() => {
-    console.log("✅ Connected to MongoDB locally");
+    console.log("✅ Connected to MongoDB:", dbUrl.includes("mongodb+srv") ? "Atlas (cloud)" : "Local");
   })
   .catch((err) => {
     console.log("❌ MongoDB connection error:", err);
@@ -47,7 +46,7 @@ app.use(express.static(path.join(__dirname, "public")));
 app.use(express.urlencoded({ extended: true }));
 app.use(methodOverride("_method"));
 
-// Session store in MongoDB
+// Session store in MongoDB (cloud)
 const store = MongoStore.create({
   mongoUrl: dbUrl,
   crypto: {
@@ -60,19 +59,17 @@ store.on("error", (err) => {
   console.log("❌ Session store error:", err);
 });
 
-
 // Session configuration
 const sessionConfig = {
   store,
   secret: process.env.SECRET || "thisshouldbeabettersecret!",
   resave: false,
   saveUninitialized: true,
- cookie: {
-  httpOnly: true,
-  expires: new Date(Date.now() + 1000 * 60 * 60 * 24 * 3), // 3 days from now
-  maxAge: 1000 * 60 * 60 * 24 * 3,
-},
-
+  cookie: {
+    httpOnly: true,
+    expires: new Date(Date.now() + 1000 * 60 * 60 * 24 * 3), // 3 days from now
+    maxAge: 1000 * 60 * 60 * 24 * 3,
+  },
 };
 
 app.use(session(sessionConfig));
@@ -92,16 +89,11 @@ app.use((req, res, next) => {
   res.locals.currUser = req.user;
   next();
 });
-app.use((req, res, next) => {
-  console.log("🔑 Current Session:", req.session);
-  console.log("🧑‍💼 Current User:", req.user);
-  next();
-});
+
 // Routes
 app.use("/listings", listingsRouter);
 app.use("/listings/:id/reviews", reviewsRouter);
 app.use("/", userRouter);
-app.use("/progress",progressRouter);
 
 // Error handler
 app.use((err, req, res, next) => {
@@ -115,8 +107,7 @@ app.use((req, res) => {
 });
 
 // Server listener
-const port = 8080;
+const port = process.env.PORT || 8080;
 app.listen(port, () => {
   console.log(`🚀 Server running on http://localhost:${port}`);
 });
-

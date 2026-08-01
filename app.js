@@ -50,7 +50,7 @@ app.use(methodOverride("_method"));
 const store = MongoStore.create({
   mongoUrl: dbUrl,
   crypto: {
-    secret: process.env.SECRET || "thisshouldbeabettersecret!",
+    secret: process.env.SECRET || "nestora_dev_secret_9284kjfhx82",
   },
   touchAfter: 24 * 60 * 60, // 24 hours
 });

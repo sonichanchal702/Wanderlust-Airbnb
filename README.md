@@ -2,7 +2,7 @@
 
 Nestora is a full-stack vacation rental marketplace where users can list properties for stay and browse listings by category, location, and price — inspired by Airbnb's core booking-marketplace experience.
 
-Live Demo: _add your deployed link here_
+
 
 ---
 
@@ -42,17 +42,17 @@ Live Demo: _add your deployed link here_
 
 ```
 Nestora_Vacation_Rental_Platform/
-├── controllers/        # Route handler logic (listings, reviews, users)
+├── controllers/         # Route handler logic (listings, reviews, users)
 ├── init/                # DB seed script + sample data
 ├── middleware.js        # Auth guards, owner checks, Joi validation middleware
-├── models/               # Mongoose schemas (Listing, Review, User)
-├── public/                # Static assets (CSS, client-side JS)
-├── routes/                 # Express routers (listing, review, user)
-├── utils/                   # ExpressError class, async wrapper
-├── views/                    # EJS templates (listings, users, includes, layouts)
-├── cloudConfig.js             # Cloudinary configuration
-├── schema.js                   # Joi validation schemas
-└── app.js                       # App entry point
+├── models/              # Mongoose schemas (Listing, Review, User)
+├── public/              # Static assets (CSS, client-side JS)
+├── routes/              # Express routers (listing, review, user)
+├── utils/               # ExpressError class, async wrapper
+├── views/               # EJS templates (listings, users, includes, layouts)
+├── cloudConfig.js       # Cloudinary configuration
+├── schema.js            # Joi validation schemas
+└── app.js               # App entry point
 ```
 
 ---
